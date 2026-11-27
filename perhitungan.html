@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloomify | Perhitungan & Checkout</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Bloomify.</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="perhitungan.html" class="active">Perhitungan</a></li>
+                <li><a href="sejarah.html">Sejarah</a></li>
+                <li><a href="discussion.html">Discussion Text</a></li>
+                <li><a href="biodata.html">Biodata</a></li>
+            </ul>
+        </nav>
+        <a href="perhitungan.html" class="cart-btn">Keranjang (<span id="cart-count">0</span>)</a>
+    </header>
+
+    <main class="section-padding">
+        <div class="section-header">
+            <span class="section-tag">CHECKOUT & PEMBAYARAN</span>
+            <h2>Perhitungan Belanja</h2>
+            <p>Atur jumlah pesanan, pilih pengiriman, serta metode pembayaran atau simulasi PayLater.</p>
+        </div>
+
+        <div class="checkout-grid">
+            <div class="card-box">
+                <h3>Daftar Produk di Keranjang</h3>
+                <div id="cart-items-container"></div>
+            </div>
+
+            <div class="card-box">
+                <h3>Rincian & Metode Pembayaran</h3>
+                <div class="form-group">
+                    <label>Nama Penerima</label>
+                    <input type="text" id="buyer-name" class="form-control" placeholder="Nama lengkap...">
+                </div>
+                <div class="form-group">
+                    <label>Alamat Pengiriman</label>
+                    <input type="text" id="buyer-address" class="form-control" placeholder="Alamat lengkap...">
+                </div>
+                <div class="form-group">
+                    <label>Opsi Pengiriman</label>
+                    <select id="shipping-method" class="form-control" onchange="updateCalc()">
+                        <option value="0">Ambil di Toko (Gratis)</option>
+                        <option value="15000" selected>Kurir Instan (Rp15.000)</option>
+                        <option value="25000">Pengiriman Ekspres (Rp25.000)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Metode Pembayaran</label>
+                    <select id="payment-method" class="form-control" onchange="togglePayLater()">
+                        <option value="Transfer Bank">Transfer Bank</option>
+                        <option value="QRIS">QRIS</option>
+                        <option value="E-Wallet">E-Wallet (GoPay / OVO / DANA)</option>
+                        <option value="PayLater">Bloomify PayLater (Cicilan)</option>
+                    </select>
+                </div>
+
+                <div class="paylater-box" id="paylater-box">
+                    <label style="font-size: 0.85rem; font-weight: 700;">Tenor Cicilan PayLater:</label>
+                    <select id="paylater-tenor" class="form-control" style="margin-top: 6px;" onchange="updateCalc()">
+                        <option value="3">3 Bulan (Bunga 0%)</option>
+                        <option value="6">6 Bulan (Bunga 2%/bln)</option>
+                        <option value="12">12 Bulan (Bunga 2.5%/bln)</option>
+                    </select>
+                    <div id="paylater-installment" style="margin-top: 8px; font-size: 0.88rem; color: var(--accent-pink); font-weight: 700;"></div>
+                </div>
+
+                <div style="margin-top: 18px;">
+                    <div class="summary-row"><span>Subtotal Produk</span><span id="subtotal-price">Rp0</span></div>
+                    <div class="summary-row"><span>Ongkos Kirim</span><span id="shipping-price">Rp15.000</span></div>
+                    <div class="summary-row"><span>Diskon (5% min. Rp200rb)</span><span id="discount-price" style="color: green;">-Rp0</span></div>
+                    <div class="summary-total"><span>Total Bayar</span><span id="grand-total" style="color: var(--accent-pink);">Rp0</span></div>
+                </div>
+
+                <button class="btn-primary" style="width: 100%; margin-top: 18px;" onclick="checkout()">Konfirmasi Pembayaran</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 <strong>Bloomify</strong> — Online Flower Shop. Dibuat oleh <strong>Revaldi</strong>.</p>
+    </footer>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem("bloomify_cart")) || [];
+        const formatRupiah = n => "Rp" + Math.round(n).toLocaleString("id-ID");
+
+        function renderCart() {
+            const container = document.getElementById("cart-items-container");
+            document.getElementById("cart-count").textContent = cart.reduce((s, i) => s + i.qty, 0);
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p style="color: var(--text-muted); padding: 20px 0;">Keranjang kosong. <a href="produk.html" style="color: var(--accent-pink); font-weight: 600;">Pilih produk dulu</a>.</p>`;
+                updateCalc();
+                return;
+            }
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="cart-item">
+                    <div>
+                        <strong>${item.emoji} ${item.name}</strong><br>
+                        <small style="color: var(--accent-pink);">${formatRupiah(item.price)} × ${item.qty}</small>
+                    </div>
+                    <div>
+                        <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+                        <span style="margin: 0 8px; font-weight: 600;">${item.qty}</span>
+                        <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+                    </div>
+                </div>`).join("");
+            updateCalc();
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            localStorage.setItem("bloomify_cart", JSON.stringify(cart));
+            renderCart();
+        }
+
+        function togglePayLater() {
+            const isPL = document.getElementById("payment-method").value === "PayLater";
+            document.getElementById("paylater-box").style.display = isPL ? "block" : "none";
+            updateCalc();
+        }
+
+        function updateCalc() {
+            const sub = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+            const ship = sub > 0 ? parseInt(document.getElementById("shipping-method").value) : 0;
+            const disc = sub >= 200000 ? sub * 0.05 : 0;
+            const total = sub + ship - disc;
+
+            document.getElementById("subtotal-price").textContent = formatRupiah(sub);
+            document.getElementById("shipping-price").textContent = formatRupiah(ship);
+            document.getElementById("discount-price").textContent = "-" + formatRupiah(disc);
+            document.getElementById("grand-total").textContent = formatRupiah(total);
+
+            const tenor = parseInt(document.getElementById("paylater-tenor").value);
+            const rate = tenor === 6 ? 0.12 : (tenor === 12 ? 0.30 : 0);
+            const cicilan = (total * (1 + rate)) / tenor;
+            document.getElementById("paylater-installment").textContent = `Cicilan: ${formatRupiah(cicilan)} / bulan (${tenor}x)`;
+        }
+
+        function checkout() {
+            if (cart.length === 0) return alert("Keranjang masih kosong!");
+            const name = document.getElementById("buyer-name").value.trim();
+            const addr = document.getElementById("buyer-address").value.trim();
+            if (!name || !addr) return alert("Harap lengkapi Nama dan Alamat!");
+
+            alert(`Pesanan Berhasil!\nTerima kasih ${name}, total pembayaran ${document.getElementById("grand-total").textContent} melalui ${document.getElementById("payment-method").value} sedang diproses.`);
+            localStorage.removeItem("bloomify_cart");
+            cart = [];
+            renderCart();
+        }
+
+        renderCart();
+    </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloomify | Produk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Bloomify.</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="produk.html" class="active">Produk</a></li>
+                <li><a href="perhitungan.html">Perhitungan</a></li>
+                <li><a href="sejarah.html">Sejarah</a></li>
+                <li><a href="discussion.html">Discussion Text</a></li>
+                <li><a href="biodata.html">Biodata</a></li>
+            </ul>
+        </nav>
+        <a href="perhitungan.html" class="cart-btn">Keranjang (<span id="cart-count">0</span>)</a>
+    </header>
+
+    <main class="section-padding">
+        <div class="section-header">
+            <span class="section-tag">KOLEKSI TERBAIK</span>
+            <h2>Pilihan Buket Bunga</h2>
+            <p>Pilih buket favoritmu dan tambahkan ke keranjang untuk melihat total perhitungan.</p>
+        </div>
+        <div class="product-grid" id="product-list"></div>
+    </main>
+
+    <!-- Modal Detail -->
+    <div class="modal-overlay" id="detail-modal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="document.getElementById('detail-modal').style.display='none'">×</button>
+            <div style="text-align: center; font-size: 4.5rem; margin-bottom: 10px;" id="modal-emoji">🌹</div>
+            <h3 id="modal-title" style="font-family: 'Playfair Display', serif; font-size: 1.6rem;"></h3>
+            <div id="modal-price" style="color: var(--accent-pink); font-weight: 700; margin: 6px 0 12px;"></div>
+            <p id="modal-desc" style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 14px;"></p>
+            <ul id="modal-specs" style="list-style: none; background: var(--bg-cream); padding: 12px; border-radius: 8px; font-size: 0.88rem; margin-bottom: 18px;"></ul>
+            <button class="btn-primary" style="width: 100%;" id="modal-buy-btn">Buy Now</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast-msg">Produk ditambahkan!</div>
+
+    <footer>
+        <p>© 2026 <strong>Bloomify</strong> — Online Flower Shop. Dibuat oleh <strong>Revaldi</strong>.</p>
+    </footer>
+
+    <script>
+        const products = [
+            { id: 1, name: "Pink Rose Bouquet", price: 125000, badge: "Best Seller", emoji: "🌹", shortDesc: "Buket mawar merah muda lembut untuk ulang tahun & ungkapan kasih sayang.", fullDesc: "Buket bunga mawar merah muda yang cocok untuk hadiah ulang tahun dan momen spesial. Dibungkus kertas premium dan pita dekoratif.", flowerType: "Mawar Pink", stems: "7 Tangkai", wrapping: "Premium Wrap + Kartu Ucapan" },
+            { id: 2, name: "Sunflower Bouquet", price: 95000, badge: "Wisuda", emoji: "🌻", shortDesc: "Bunga matahari cerah melambangkan semangat dan kebahagiaan.", fullDesc: "Rangkaian bunga matahari segar dengan nuansa hangat untuk hadiah kelulusan maupun penyemangat hari spesial.", flowerType: "Sunflower", stems: "5 Tangkai", wrapping: "Kraft & Cream Wrap + Kartu Ucapan" },
+            { id: 3, name: "Baby's Breath Bouquet", price: 80000, badge: "Estetik", emoji: "🤍", shortDesc: "Rangkaian bunga putih mungil berkesan manis dan elegan.", fullDesc: "Buket Baby's Breath putih bersih dengan balutan kertas kraft estetik untuk kado teman maupun pasangan.", flowerType: "White Baby's Breath", stems: "1 Ikat Penuh", wrapping: "Rustic Kraft Wrap + Kartu Ucapan" },
+            { id: 4, name: "Tulip Bouquet", price: 150000, badge: "Premium", emoji: "🌷", shortDesc: "Buket bunga tulip pilihan untuk momen anniversary istimewa.", fullDesc: "Rangkaian bunga tulip segar warna pastel untuk perayaan anniversary atau lamaran.", flowerType: "Mixed Pastel Tulips", stems: "10 Tangkai", wrapping: "Korean Silk Wrap + Kartu Ucapan" }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem("bloomify_cart")) || [];
+        const formatRupiah = n => "Rp" + n.toLocaleString("id-ID");
+
+        function updateBadge() {
+            document.getElementById("cart-count").textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+        }
+
+        const listEl = document.getElementById("product-list");
+        products.forEach(item => {
+            listEl.innerHTML += `
+                <div class="product-card">
+                    <div class="product-img"><span class="product-badge">${item.badge}</span>${item.emoji}</div>
+                    <div class="product-info">
+                        <h3 class="product-title">${item.name}</h3>
+                        <p class="product-short-desc">${item.shortDesc}</p>
+                        <div class="product-price">${formatRupiah(item.price)}</div>
+                        <div class="product-actions">
+                            <button class="btn-detail" onclick="openDetail(${item.id})">Detail</button>
+                            <button class="btn-buy" onclick="addToCart(${item.id})">+ Keranjang</button>
+                        </div>
+                    </div>
+                </div>`;
+        });
+
+        function addToCart(id) {
+            const p = products.find(x => x.id === id);
+            const exist = cart.find(x => x.id === id);
+            if (exist) exist.qty++;
+            else cart.push({ ...p, qty: 1 });
+
+            localStorage.setItem("bloomify_cart", JSON.stringify(cart));
+            updateBadge();
+
+            const toast = document.getElementById("toast-msg");
+            toast.textContent = `✓ "${p.name}" masuk ke keranjang!`;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2000);
+        }
+
+        function openDetail(id) {
+            const item = products.find(p => p.id === id);
+            document.getElementById("modal-emoji").textContent = item.emoji;
+            document.getElementById("modal-title").textContent = item.name;
+            document.getElementById("modal-price").textContent = formatRupiah(item.price);
+            document.getElementById("modal-desc").textContent = item.fullDesc;
+            document.getElementById("modal-specs").innerHTML = `
+                <li><strong>Jenis Bunga:</strong> ${item.flowerType}</li>
+                <li><strong>Isi:</strong> ${item.stems}</li>
+                <li><strong>Wrapping:</strong> ${item.wrapping}</li>`;
+            document.getElementById("modal-buy-btn").onclick = () => {
+                addToCart(item.id);
+                document.getElementById("detail-modal").style.display = "none";
+            };
+            document.getElementById("detail-modal").style.display = "flex";
+        }
+
+        updateBadge();
+    </script>
+</body>
+</html>

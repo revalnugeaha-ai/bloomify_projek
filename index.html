@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloomify | Toko Buket Bunga</title>
+    <!-- Menggunakan Google Fonts agar tipografi lebih elegan -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & Variabel Warna Pastel */
+        :root {
+            --bg-cream: #FFFDFB;
+            --bg-pink-soft: #FCEEF3;
+            --circle-pink: #F2D3E0;
+            --accent-pink: #B85D7A;
+            --accent-pink-hover: #9E4964;
+            --text-dark: #2D2427;
+            --text-muted: #6E5D63;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        header {
+            background-color: var(--white);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(184, 93, 122, 0.06);
+        }
+
+        .logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--accent-pink);
+            font-weight: 600;
+        }
+
+        .cart-btn {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background-color: var(--bg-pink-soft);
+            transition: background-color 0.3s ease;
+        }
+
+        .cart-btn:hover {
+            background-color: var(--circle-pink);
+        }
+
+        /* Hero Section (Banner Utama) */
+        .hero {
+            background-color: var(--bg-pink-soft);
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 82vh;
+            gap: 40px;
+        }
+
+        .hero-content {
+            max-width: 580px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--accent-pink);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            line-height: 1.15;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .hero-title span {
+            color: var(--accent-pink);
+            font-style: italic;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--accent-pink);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: transform 0.2s ease, background-color 0.3s ease;
+            box-shadow: 0 6px 20px rgba(184, 93, 122, 0.25);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-pink-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Visual Lingkaran Bunga di Kanan */
+        .hero-visual {
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .flower-circle {
+            width: 340px;
+            height: 340px;
+            background-color: var(--circle-pink);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 8.5rem;
+            box-shadow: 0 20px 40px rgba(184, 93, 122, 0.12);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* Section Keunggulan / Promo Singkat */
+        .features {
+            padding: 70px 8%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            background-color: var(--white);
+        }
+
+        .feature-card {
+            background-color: var(--bg-cream);
+            padding: 28px;
+            border-radius: 14px;
+            border: 1px solid #F5E6EC;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-pink-soft);
+            padding: 32px 8%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid #F2D3E0;
+        }
+
+        footer strong {
+            color: var(--accent-pink);
+        }
+
+        /* Responsif untuk Layar HP/Tablet */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 50px 6%;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .flower-circle {
+                width: 240px;
+                height: 240px;
+                font-size: 6rem;
+            }
+
+            nav ul {
+                display: none; /* Bisa dikembangkan menjadi hamburger menu */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi Utama -->
+    <header>
+        <a href="#home" class="logo">Bloomify.</a>
+        <nav>
+            <ul>
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="perhitungan.html">Perhitungan</a></li>
+                <li><a href="sejarah.html">Sejarah</a></li>
+                <li><a href="discussion.html">Discussion Text</a></li>
+                <li><a href="biodata.html">Biodata</a></li>
+            </ul>
+        </nav>
+        <a href="#keranjang" class="cart-btn">Keranjang (0)</a>
+    </header>
+
+    <!-- Bagian Utama (Hero Banner) -->
+    <main id="home" class="hero">
+        <div class="hero-content">
+            <span class="hero-subtitle">FLOWERS FOR EVERY MOMENT</span>
+            <h1 class="hero-title">
+                Berikan kebahagiaan lewat <span>seikat bunga.</span>
+            </h1>
+            <p class="hero-desc">
+                Temukan buket cantik untuk momen spesial seperti ulang tahun, wisuda, dan anniversary. Dirangkai khusus dengan bunga segar pilihan.
+            </p>
+            <a href="produk.html" class="btn-primary">Lihat Produk</a>
+        </div>
+
+        <div class="hero-visual">
+            <div class="flower-circle" role="img" aria-label="Buket Bunga">
+                💐
+            </div>
+        </div>
+    </main>
+
+    <!-- Section Keunggulan Toko -->
+    <section class="features">
+        <div class="feature-card">
+            <span class="feature-icon">🌸</span>
+            <h3>Bunga Segar Pilihan</h3>
+            <p>Setiap tangkai dipilih langsung untuk menjaga kesegaran dan keindahan buket.</p>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">🎀</span>
+            <h3>Wrapping Premium</h3>
+            <p>Dibungkus dengan kertas premium dan pita dekoratif yang elegan.</p>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">💳</span>
+            <h3>Pembayaran Mudah</h3>
+            <p>Tersedia simulasi Transfer Bank, QRIS, E-Wallet, hingga cicilan PayLater.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 <strong>Bloomify</strong> — Online Flower Shop. Dibuat oleh <strong>Bloomify Store</strong> (XI PPLG - SMK Mahaputra Cerdas Utama).</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloomify | Discussion Text</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Bloomify.</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="perhitungan.html">Perhitungan</a></li>
+                <li><a href="sejarah.html">Sejarah</a></li>
+                <li><a href="discussion.html" class="active">Discussion Text</a></li>
+                <li><a href="biodata.html">Biodata</a></li>
+            </ul>
+        </nav>
+        <a href="perhitungan.html" class="cart-btn">Keranjang (<span id="cart-count">0</span>)</a>
+    </header>
+
+    <main class="section-padding">
+        <div class="section-header">
+            <span class="section-tag">ENGLISH LITERACY</span>
+            <h2>Discussion Text</h2>
+            <p>Topic: <strong>Is Online Shopping Better Than Shopping in Physical Stores?</strong></p>
+        </div>
+
+        <div class="discussion-wrapper">
+            <div class="discussion-card issue-card">
+                <span class="discussion-label" style="background: #fff; color: var(--accent-pink);">1. Issue</span>
+                <h3>Online Shopping vs. Physical Stores</h3>
+                <p>Digital technology has changed how people buy products, including gifts and flower bouquets. Many people prefer shopping through e-commerce platforms like Bloomify, while others still enjoy visiting physical stores. Is online shopping really better than shopping in physical stores?</p>
+            </div>
+
+            <div class="discussion-grid-2">
+                <div class="discussion-card">
+                    <span class="discussion-label" style="background: #E6F4EA; color: #1E7E34;">2. Argument For (Pro)</span>
+                    <h3>Convenience & Time-Saving</h3>
+                    <p>Online shopping makes it easier for people to buy products. Customers can shop anytime, compare prices quickly, and save time without visiting physical stores.</p>
+                </div>
+
+                <div class="discussion-card">
+                    <span class="discussion-label" style="background: #FCE8E6; color: #C5221F;">3. Argument Against (Contra)</span>
+                    <h3>Lack of Physical Inspection</h3>
+                    <p>Online shopping has some disadvantages. Customers cannot directly inspect products, and sometimes the items received look slightly different from the pictures.</p>
+                </div>
+            </div>
+
+            <div class="discussion-card">
+                <span class="discussion-label" style="background: var(--circle-pink);">4. Conclusion</span>
+                <h3>Smart Shopping Decision</h3>
+                <p>In conclusion, online shopping is convenient and useful, especially for sending gifts. However, customers should choose trusted stores and carefully check product details before buying.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 <strong>Bloomify</strong> — Online Flower Shop. Dibuat oleh <strong>Revaldi</strong>.</p>
+    </footer>
+
+    <script>
+        const cart = JSON.parse(localStorage.getItem("bloomify_cart")) || [];
+        document.getElementById("cart-count").textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+    </script>
+</body>
+</html> 

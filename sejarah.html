@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloomify | Sejarah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Bloomify.</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="perhitungan.html">Perhitungan</a></li>
+                <li><a href="sejarah.html" class="active">Sejarah</a></li>
+                <li><a href="discussion.html">Discussion Text</a></li>
+                <li><a href="biodata.html">Biodata</a></li>
+            </ul>
+        </nav>
+        <a href="perhitungan.html" class="cart-btn">Keranjang (<span id="cart-count">0</span>)</a>
+    </header>
+
+    <main class="section-padding">
+        <div class="section-header">
+            <span class="section-tag">WAWASAN & BUDAYA</span>
+            <h2>Sejarah Buket Bunga</h2>
+            <p>Perjalanan seni merangkai bunga dan makna di balik setiap kelopaknya dari masa ke masa.</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="timeline-era">Peradaban Mesir, Yunani & Romawi Kuno</span>
+                <h3>Awal Mula Rangkaian Bunga</h3>
+                <p>Tradisi merangkai bunga sudah ada sejak zaman Mesir Kuno sebagai simbol kehidupan dan upacara keagamaan, lalu berkembang di Yunani dan Romawi sebagai hadiah kehormatan serta perayaan pernikahan.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-era">Abad Pertengahan & Ikebana</span>
+                <h3>Merangkai Bunga sebagai Seni</h3>
+                <p>Di Jepang berkembang seni merangkai bunga bernama <em>Ikebana</em> yang menekankan harmoni bentuk, garis, dan ruang sebagai sarana refleksi ketenangan jiwa.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-era">Abad ke-19 (Era Victoria)</span>
+                <h3>Lahirnya Floriografi (Bahasa Bunga)</h3>
+                <p>Masyarakat era Victoria menggunakan jenis dan warna bunga untuk menyampaikan pesan perasaan secara simbolis, seperti mawar merah muda untuk rasa kagum dan terima kasih.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-era">Era Modern & Digital</span>
+                <h3>Hand Bouquet sebagai Hadiah Spesial</h3>
+                <p>Kini <em>hand bouquet</em> dikemas dengan gaya modern dan dapat dipesan dengan mudah melalui toko bunga digital seperti <strong>Bloomify</strong>.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 <strong>Bloomify</strong> — Online Flower Shop. Dibuat oleh <strong>Revaldi</strong>.</p>
+    </footer>
+
+    <script>
+        const cart = JSON.parse(localStorage.getItem("bloomify_cart")) || [];
+        document.getElementById("cart-count").textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+    </script>
+</body>
+</html>
